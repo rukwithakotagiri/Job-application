@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Validation</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  width: 350px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+.error { color: red; font-size: 12px; }
+.success { color: green; margin-top: 10px; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Contact Form</h2>
+
+  <form id="myForm">
+    <input type="text" id="name" placeholder="Full Name">
+    <div class="error" id="nameError"></div>
+
+    <input type="text" id="email" placeholder="Email">
+    <div class="error" id="emailError"></div>
+
+    <input type="text" id="phone" placeholder="Phone">
+    <div class="error" id="phoneError"></div>
+
+    <textarea id="message" placeholder="Message"></textarea>
+    <div class="error" id="messageError"></div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div class="success" id="successMsg"></div>
+</div>
+
+<!-- IMPORTANT: Script at bottom -->
+<script>
+document.getElementById("myForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let message = document.getElementById("message").value.trim();
+
+  let successMsg = document.getElementById("successMsg");
+
+  // Simple validation
+  if (name === "" || email === "" || phone === "" || message === "") {
+    successMsg.innerHTML = "<span style='color:red'>Please fill all fields</span>";
+    return;
+  }
+
+  // Show submitted data
+  successMsg.innerHTML = `
+    <h3>Submitted Successfully!</h3>
+    <p><b>Name:</b> ${name}</p>
+    <p><b>Email:</b> ${email}</p>
+    <p><b>Phone:</b> ${phone}</p>
+    <p><b>Message:</b> ${message}</p>
+  `;
+
+  document.getElementById("myForm").reset();
+});
+</script>
+
+</body>
+</html>
